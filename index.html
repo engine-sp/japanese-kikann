@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本語期間の平假名練習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div id="app" class="container mx-auto p-4 bg-white shadow-lg rounded-lg max-w-lg">
+
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <h1 class="text-2xl font-bold text-center mb-4">日本語期間の平假名練習</h1>
+            <div class="text-center mb-4">
+                <p>練習範圍設定：<span id="practice-range-display">全部</span></p>
+                <button id="modify-settings-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-2">
+                    修改
+                </button>
+            </div>
+            <div class="text-center">
+                <button id="start-btn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                    開始練習
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+            <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                <div class="mt-3 text-center">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">練習範圍設定</h3>
+                    <div class="mt-2 px-7 py-3">
+                        <div class="text-left">
+                            <div>
+                                <input type="checkbox" id="cat-time" data-category="time" checked>
+                                <label for="cat-time">練習「時間期間」</label>
+                                <div class="pl-6">
+                                    <input type="radio" id="time-all" name="time-option" value="all" checked>
+                                    <label for="time-all">練習「全部時間期間」</label><br>
+                                    <input type="radio" id="time-hours" name="time-option" value="hours">
+                                    <label for="time-hours">僅練習「小時期間」</label><br>
+                                    <input type="radio" id="time-minutes" name="time-option" value="minutes">
+                                    <label for="time-minutes">僅練習「分鐘期間」</label><br>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <input type="checkbox" id="cat-day" data-category="period_day" checked>
+                                <label for="cat-day">練習「天數期間」</label>
+                            </div>
+                            <div class="mt-2">
+                                <input type="checkbox" id="cat-week" data-category="week" checked>
+                                <label for="cat-week">練習「星期期間」</label>
+                            </div>
+                            <div class="mt-2">
+                                <input type="checkbox" id="cat-month" data-category="month" checked>
+                                <label for="cat-month">練習「月期間」</label>
+                            </div>
+                            <div class="mt-2">
+                                <input type="checkbox" id="cat-year" data-category="year" checked>
+                                <label for="cat-year">練習「年期間」</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="items-center px-4 py-3">
+                        <button id="select-all-btn" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded mr-2">
+                            全選取
+                        </button>
+                        <button id="deselect-all-btn" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+                            全取消
+                        </button>
+                        <button id="save-settings-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ml-2">
+                            儲存
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Practice Screen -->
+        <div id="practice-screen" class="hidden">
+            <div class="flex justify-between mb-4">
+                <span id="progress-tracker">第1題 / 共10題</span>
+                <button id="early-exit-btn" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded">臨時終止</button>
+            </div>
+            <div id="question-display" class="text-5xl font-bold text-center my-8"></div>
+            <div id="status-bar" class="text-center text-lg my-4 h-8"></div>
+            <div class="text-center">
+                <input type="text" id="answer-input" class="border-2 border-gray-300 p-2 rounded w-full text-center">
+                <button id="submit-answer-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
+                    送出答案
+                </button>
+                <button id="next-question-btn" class="hidden bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mt-4">
+                    下一題
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <h2 class="text-2xl font-bold text-center mb-4">練習結束！</h2>
+            <p id="score-display" class="text-center text-xl mb-4"></p>
+            <div id="review-table" class="mb-4"></div>
+            <div class="text-center">
+                <button id="restart-btn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    再練習一次
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
